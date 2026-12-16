@@ -26,17 +26,16 @@
   };
 
   outputs = inputs: {
-    packages.x86_64-linux = {
-      default = inputs.self.packages.x86_64-linux.linux_cachyos-lto-v3;
-
-      linux_cachyos-lto-v3 =
-        (inputs.chaotic-nyx.legacyPackages.x86_64-linux.linuxPackages_cachyos-lto.cachyOverride {
-          cachyVars =
-            inputs.chaotic-nyx.legacyPackages.x86_64-linux.linuxPackages_cachyos-lto.kernel.cachyConfig.cachyVars
-            // {
-              _processor_opt = "GENERIC_V3";
-            };
-        }).kernel;
+    packages.x86_64-linux = let
+      linuxPackages_cachyos-lto-v3 = inputs.chaotic-nyx.legacyPackages.x86_64-linux.linuxPackages_cachyos-lto.cachyOverride {
+        cachyVars =
+          inputs.chaotic-nyx.legacyPackages.x86_64-linux.linuxPackages_cachyos-lto.kernel.cachyConfig.cachyVars
+          // {
+            _processor_opt = "GENERIC_V3";
+          };
+      };
+    in {
+      inherit (linuxPackages_cachyos-lto-v3) kernel zfs_cachyos;
     };
   };
 }
